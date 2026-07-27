@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://df8otbtwnsn3t"]
+
+[ext_resource type="Script" uid="uid://dvufddhky3oud" path="res://scripts/power_up.gd" id="1_0tdpo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_456ya"]
+size = Vector2(145, 141)
+
+[node name="PowerUp" type="Area2D" unique_id=2117726867]
+collision_layer = 16
+script = ExtResource("1_0tdpo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=352518992]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42143385]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_456ya")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=315948054]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

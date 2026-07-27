@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b4htpqs7yxpy2"]
+
+[ext_resource type="Script" uid="uid://co7ox6e1euljb" path="res://scripts/main.gd" id="1_nha0i"]
+[ext_resource type="PackedScene" uid="uid://c2xoexkrsssml" path="res://scenes/player/player.tscn" id="1_u1xfj"]
+[ext_resource type="PackedScene" uid="uid://bgkpe4h6rsif4" path="res://scenes/enemy/Enemy.tscn" id="2_q24mn"]
+[ext_resource type="PackedScene" uid="uid://csbuak3bqah7t" path="res://scenes/enemy/Boss.tscn" id="3_dc040"]
+[ext_resource type="PackedScene" uid="uid://cue2f84qglp2f" path="res://scenes/ui/HUD.tscn" id="4_gyg6b"]
+[ext_resource type="AudioStream" uid="uid://bbp4fookxefer" path="res://assets/audio/sfx_twoTone.ogg" id="6_1rhdn"]
+
+[node name="Node2D" type="Node2D" unique_id=1620181549]
+script = ExtResource("1_nha0i")
+enemy_scene = ExtResource("2_q24mn")
+boss_scene = ExtResource("3_dc040")
+
+[node name="Node2D" parent="." unique_id=1741161121 instance=ExtResource("1_u1xfj")]
+position = Vector2(228, 642)
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=1741850048]
+autostart = true
+
+[node name="HUD" parent="." unique_id=801737575 instance=ExtResource("4_gyg6b")]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=976186868]
+stream = ExtResource("6_1rhdn")
+autoplay = true
+
+[node name="PauseMenuLayer" type="CanvasLayer" parent="." unique_id=1710996734]
+process_mode = 3
+layer = 10
+visible = false
+
+[node name="Control" type="Control" parent="PauseMenuLayer" unique_id=557864983]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContinueButton" type="Button" parent="PauseMenuLayer/Control" unique_id=577595441]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 235.0
+offset_right = 274.0
+offset_bottom = 266.0
+text = "Continuar"
+
+[node name="RestartButton" type="Button" parent="PauseMenuLayer/Control" unique_id=1668130362]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 275.0
+offset_right = 269.0
+offset_bottom = 306.0
+text = "Reiniciar
+"
+
+[node name="MenuButton" type="Button" parent="PauseMenuLayer/Control" unique_id=1374480742]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 317.0
+offset_right = 294.0
+offset_bottom = 348.0
+text = "Menu Principal
+"
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

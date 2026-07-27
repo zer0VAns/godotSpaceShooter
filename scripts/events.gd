@@ -1,0 +1,4 @@
+extends Node
+
+signal shield_collected
+signal weapon_upgrade_collected

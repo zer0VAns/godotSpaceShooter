@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://csbuak3bqah7t"]
+
+[ext_resource type="Texture2D" uid="uid://dy2woows1hwws" path="res://assets/PNG/ufoRed.png" id="1_e5v32"]
+[ext_resource type="Script" uid="uid://b5rsbvryypdxx" path="res://scripts/boss.gd" id="1_gn1yo"]
+[ext_resource type="PackedScene" uid="uid://cgc4mltbil8mb" path="res://scenes/laser/EnemyLaser.tscn" id="2_7wofu"]
+[ext_resource type="PackedScene" uid="uid://6ques18t4bio" path="res://scenes/explosion/Explosion.tscn" id="2_d7y4m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_456ya"]
+radius = 83.09633
+
+[node name="Boss" type="Area2D" unique_id=265287160]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_gn1yo")
+explosion_scene = ExtResource("2_d7y4m")
+enemy_laser_scene = ExtResource("2_7wofu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=827047532]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("1_e5v32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1092656204]
+shape = SubResource("CircleShape2D_456ya")
+
+[node name="Muzzle1" type="Marker2D" parent="." unique_id=1900705462]
+position = Vector2(1, 80)
+
+[node name="Muzzle2" type="Marker2D" parent="." unique_id=1146231225]
+position = Vector2(-67, 42)
+
+[node name="Muzzle3" type="Marker2D" parent="." unique_id=1773260507]
+position = Vector2(65, 45)

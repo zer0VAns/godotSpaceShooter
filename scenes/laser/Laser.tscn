@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dmlgso308i11e"]
+
+[ext_resource type="Script" uid="uid://bt6wsliyqr5nl" path="res://scripts/laser.gd" id="1_0nfd2"]
+[ext_resource type="Texture2D" uid="uid://bcmrci4b3idjr" path="res://assets/PNG/Lasers/laserBlue01.png" id="1_q5qyj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_456ya"]
+size = Vector2(9, 54)
+
+[node name="Laser" type="Area2D" unique_id=159930940]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_0nfd2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=127366603]
+texture = ExtResource("1_q5qyj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=860573075]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_456ya")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2091749124]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

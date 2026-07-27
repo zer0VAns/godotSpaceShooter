@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cue2f84qglp2f"]
+
+[ext_resource type="Script" uid="uid://cklhelekr7f2y" path="res://scripts/hud.gd" id="1_kw0id"]
+
+[node name="Hud" type="CanvasLayer" unique_id=801737575]
+script = ExtResource("1_kw0id")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=2123327097]
+offset_left = 13.0
+offset_top = 5.0
+offset_right = 53.0
+offset_bottom = 28.0
+
+[node name="LivesContainer" type="HBoxContainer" parent="." unique_id=1111515605]
+offset_left = 357.0
+offset_top = 7.0
+offset_right = 397.0
+offset_bottom = 47.0
+
+[node name="EnergyBar" type="ProgressBar" parent="." unique_id=1187552610]
+offset_left = 359.0
+offset_top = 690.0
+offset_right = 363.0
+offset_bottom = 717.0
+
+[node name="WaveLabel" type="Label" parent="." unique_id=272618078]
+offset_left = 192.0
+offset_top = 5.0
+offset_right = 232.0
+offset_bottom = 28.0
+
+[node name="BossHealthBar" type="ProgressBar" parent="." unique_id=1559041284]
+visible = false
+offset_left = 242.0
+offset_top = 40.0
+offset_right = 246.0
+offset_bottom = 67.0

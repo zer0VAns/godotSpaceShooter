@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bgkpe4h6rsif4"]
+
+[ext_resource type="Texture2D" uid="uid://dwgm6i5wf8e4x" path="res://assets/PNG/Enemies/enemyBlack1.png" id="1_sjakr"]
+[ext_resource type="Script" uid="uid://bbnqqtgeexioh" path="res://scripts/enemy.gd" id="1_vwhkw"]
+[ext_resource type="PackedScene" uid="uid://6ques18t4bio" path="res://scenes/explosion/Explosion.tscn" id="2_6l0n6"]
+[ext_resource type="PackedScene" uid="uid://df8otbtwnsn3t" path="res://scenes/powerups/PowerUp.tscn" id="3_s6wwv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_456ya"]
+size = Vector2(87, 81)
+
+[node name="Enemy" type="Area2D" unique_id=244352807 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_vwhkw")
+explosion_scene = ExtResource("2_6l0n6")
+power_up_scene = ExtResource("3_s6wwv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219105645]
+texture = ExtResource("1_sjakr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308849884]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_456ya")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1560211481]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

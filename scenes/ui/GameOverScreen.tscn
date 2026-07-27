@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://tshebixkeri7"]
+
+[ext_resource type="Script" uid="uid://dgdabaa27v2lr" path="res://scripts/game_over_screen.gd" id="1_0pcqs"]
+
+[node name="GameOverScreen" type="Control" unique_id=405733061]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0pcqs")
+
+[node name="Label" type="Label" parent="." unique_id=1348617951]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 266.0
+offset_right = 278.0
+offset_bottom = 289.0
+text = "GAMEOVER"
+
+[node name="FinalScoreLabel" type="Label" parent="." unique_id=1794950743]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.042000003
+anchor_bottom = 0.032
+offset_left = 81.0
+offset_top = 359.0
+offset_right = 175.84
+offset_bottom = 358.96
+
+[node name="RetryButton" type="Button" parent="." unique_id=87482373]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 535.0
+offset_right = 197.0
+offset_bottom = 566.0
+text = "Reintentar"
+
+[node name="MenuButton" type="Button" parent="." unique_id=343209585]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 533.0
+offset_right = 393.0
+offset_bottom = 569.0
+text = "Menu principal"
+
+[node name="HighScoresLabel" type="Label" parent="." unique_id=1947867856]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 406.0
+offset_right = 247.0
+offset_bottom = 429.0
